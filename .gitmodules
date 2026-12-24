@@ -1,0 +1,3 @@
+[submodule "game-night"]
+	path = game-night
+	url = https://github.com/drowsyprof/socket-forge.game-night.git

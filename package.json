@@ -1,0 +1,34 @@
+{
+  "name": "socket-forge.game-night.desktop",
+  "productName": "Game Night",
+  "version": "0.11.0",
+  "description": "Magic: The Gathering on Forge's rules engine, in a window of its own",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "author": "drowsyprof",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/drowsyprof/socket-forge.game-night.desktop.git"
+  },
+  "main": "src/main.mjs",
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "build": "node scripts/build-app.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "icon": "electron scripts/make-icon.mjs",
+    "release": "node scripts/release.mjs",
+    "release:build": "node scripts/release.mjs build"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.1",
+    "esbuild": "0.21.5"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

@@ -1,0 +1,57 @@
+name: Windows release build
+
+# Builds the Windows installer for a release, at its tag, and keeps it as the run's artifact
+# (game-night-win32-x64). Upload it to the public release from your own computer:
+#   gh run download <run id> -n game-night-win32-x64 -D <folder>
+#   gh release upload v<version> -R drowsyprof/socket-forge.game-night.desktop <folder>/*
+# Only Windows builds here. Macs build their own installers with `npm run release:build`.
+#
+# It runs only when asked:
+#   gh workflow run windows-release.yml -f version=<version>
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version, such as 0.4.2. Its tag must exist.'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-release-${{ inputs.version }}
+
+jobs:
+  build:
+    name: Windows (x64) ${{ inputs.version }}
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      # Where build-app.mjs keeps the pinned JDK; cached below.
+      GAMENIGHT_BUILD_CACHE: ${{ github.workspace }}\.build-cache
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: refs/tags/v${{ inputs.version }}
+          submodules: recursive
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      # The JDK and Maven change only when their pins do.
+      - uses: actions/cache@v4
+        with:
+          path: .build-cache
+          key: desktop-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('jdk.json', 'maven.json') }}
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: game-night-win32-x64
+          if-no-files-found: error
+          retention-days: 1
+          path: |
+            dist/*.exe
+            dist/*.blockmap
+            dist/latest.yml

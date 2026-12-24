@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+# What the build downloads and makes, and the app it makes
+/build/
+/dist/
