@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question, or talk about decks and formats
+    url: https://github.com/drowsyprof/socket-forge.game-night/discussions
+    about: Ask in Game Night's Discussions.
+  - name: Security problem
+    url: https://github.com/drowsyprof/socket-forge.game-night.desktop/security/advisories/new
+    about: Please report it privately, not in an issue.

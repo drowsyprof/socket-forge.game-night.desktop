@@ -1,0 +1,31 @@
+name: Bug report
+description: Something doesn't work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        This is the place for problems with installing, starting, updating or setting up Forge. For something wrong on a screen or in a game,
+        [report it to Game Night](https://github.com/drowsyprof/socket-forge.game-night/issues/new/choose) instead. If you aren't sure, either is fine.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen again?
+  - type: input
+    id: version
+    attributes:
+      label: Version and system
+      placeholder: 0.11.0, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Help → Show Logs. Remove anything private first.

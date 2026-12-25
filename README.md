@@ -80,6 +80,10 @@ Screens, formats and rules don't belong here: they are Game Night's, or Socket F
 
 [docs/releases.md](docs/releases.md) says how releases are made and how the app updates itself.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Licence
 
 [GPL-3.0-or-later](LICENSE). The app carries Socket Forge's source, and names the commit of everything it was built from (`Resources/legal/SOURCE.md`). The icon isn't under the GPL: see Game Night's [NOTICE.md](https://github.com/drowsyprof/socket-forge.game-night/blob/main/NOTICE.md).
