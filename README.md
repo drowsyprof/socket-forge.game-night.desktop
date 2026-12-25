@@ -6,6 +6,8 @@ Forge isn't in the download. The first time the app starts, it asks which Forge 
 
 Game Night plays Magic: The Gathering on [Forge](https://github.com/Card-Forge/forge)'s rules engine. This project isn't part of Forge, and isn't affiliated with Wizards of the Coast.
 
+It replaces an earlier app, Forge Game Night. [That app's releases](https://github.com/drowsyprof/old.card-forge.game-night-releases/releases) are kept as a record of the work that led here.
+
 ## What the app adds
 
 The pages are the ones a browser gets. In the app they can also:
