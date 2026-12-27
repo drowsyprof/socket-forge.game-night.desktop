@@ -1,7 +1,7 @@
 {
   "name": "socket-forge.game-night.desktop",
   "productName": "Game Night",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "description": "Magic: The Gathering on Forge's rules engine, in a window of its own",
   "private": true,
   "type": "module",
