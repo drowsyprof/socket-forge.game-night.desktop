@@ -1,13 +1,11 @@
-name: Windows release build
+name: Release build
 
-# Builds the Windows installer for a release, at its tag, and keeps it as the run's artifact
-# (game-night-win32-x64). Upload it to the public release from your own computer:
-#   gh run download <run id> -n game-night-win32-x64 -D <folder>
-#   gh release upload v<version> -R drowsyprof/socket-forge.game-night.desktop <folder>/*
-# Only Windows builds here. Macs build their own installers with `npm run release:build`.
+# Builds the Windows or the Mac (Apple silicon) installer for a release, at its tag, and keeps it as
+# the run's artifact (game-night-win32-x64 or game-night-darwin-arm64). Upload it to the release
+# from your own computer: docs/releases.md, On GitHub Actions.
 #
 # It runs only when asked:
-#   gh workflow run windows-release.yml -f version=<version>
+#   gh workflow run windows-release.yml -f version=<version> -f platform=<windows|mac>
 
 on:
   workflow_dispatch:
@@ -15,21 +13,27 @@ on:
       version:
         description: 'Release version, such as 0.4.2. Its tag must exist.'
         required: true
+      platform:
+        description: 'Which installer to build.'
+        type: choice
+        options: [windows, mac]
+        default: windows
 
 permissions:
   contents: read
 
 concurrency:
-  group: windows-release-${{ inputs.version }}
+  group: release-${{ inputs.platform }}-${{ inputs.version }}
 
 jobs:
   build:
-    name: Windows (x64) ${{ inputs.version }}
-    runs-on: windows-latest
+    name: ${{ inputs.platform }} ${{ inputs.version }}
+    # macos-latest is Apple silicon.
+    runs-on: ${{ inputs.platform == 'mac' && 'macos-latest' || 'windows-latest' }}
     timeout-minutes: 30
     env:
       # Where build-app.mjs keeps the pinned JDK; cached below.
-      GAMENIGHT_BUILD_CACHE: ${{ github.workspace }}\.build-cache
+      GAMENIGHT_BUILD_CACHE: ${{ github.workspace }}/.build-cache
     steps:
       - uses: actions/checkout@v5
         with:
@@ -45,13 +49,25 @@ jobs:
           path: .build-cache
           key: desktop-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('jdk.json', 'maven.json') }}
       - run: npm ci --no-audit --no-fund
-      - run: npm run build
+      - run: npm run build -- --no-install
       - uses: actions/upload-artifact@v4
         with:
-          name: game-night-win32-x64
+          name: game-night-${{ inputs.platform == 'mac' && 'darwin-arm64' || 'win32-x64' }}
           if-no-files-found: error
           retention-days: 1
           path: |
             dist/*.exe
+            dist/*.dmg
             dist/*.blockmap
-            dist/latest.yml
+            dist/latest*.yml
+      # The disk image opens, its app is whole and for Apple silicon, and its Java runs.
+      - name: Check the Mac app
+        if: inputs.platform == 'mac'
+        run: |
+          hdiutil attach dist/*.dmg -nobrowse -readonly -mountpoint "$RUNNER_TEMP/dmg"
+          app="$RUNNER_TEMP/dmg/Game Night.app"
+          codesign --verify --deep --verbose=2 "$app"
+          lipo -archs "$app/Contents/MacOS/Game Night" | grep -x arm64
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist" | grep -Fx '${{ inputs.version }}'
+          "$app/Contents/Resources/runtime/bin/java" -version
+          hdiutil detach "$RUNNER_TEMP/dmg"

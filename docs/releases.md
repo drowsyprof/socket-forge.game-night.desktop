@@ -1,6 +1,6 @@
 # Releases
 
-Releases are made by hand, from our own computers. Each computer builds its own platform's installer and uploads it. Windows can also be built on GitHub Actions, only when asked.
+Releases are made by hand, from our own computers. Each computer builds its own platform's installer and uploads it. Windows and Apple silicon Macs can also be built on GitHub Actions, only when asked.
 
 ## Making one
 
@@ -16,12 +16,12 @@ You need git and the [GitHub CLI](https://cli.github.com), signed in to an accou
 
 A build is made from the release's tag. When this checkout isn't at that tag, the build uses a temporary worktree, and leaves your work alone.
 
-### Windows on GitHub Actions
+### On GitHub Actions
 
 ```bash
-gh workflow run windows-release.yml -f version=<version>
-gh run download <run id> -n game-night-win32-x64 -D win
-gh release upload v<version> win/*
+gh workflow run windows-release.yml -f version=<version> -f platform=<windows|mac>
+gh run download <run id> -D installer
+gh release upload v<version> installer/*/*
 ```
 
 ## Versions
